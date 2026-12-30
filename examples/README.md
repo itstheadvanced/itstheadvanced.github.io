@@ -1,10 +1,4 @@
-# itstheadvanced examples
+# Public examples
 
-Sanitized public examples for @itstheadvanced/baileys 8.1.1 and the 222 bot plugin shape.
-No credentials, session data, database files or server paths are included.
-
-- install.sh
-- socket.mjs
-- plugin.mjs
-- routing.mjs
-- STRUTTURA.md
+Sanitized static examples for @itstheadvanced/baileys 8.1.1.
+No credentials, session data, databases or server paths are included.
