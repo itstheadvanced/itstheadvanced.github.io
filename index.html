@@ -6,51 +6,100 @@
 <title>itstheadvanced — advanced, in every function.</title>
 <meta name="description" content="Developer portfolio of itstheadvanced: open-source WhatsApp tooling, Node.js and automation.">
 <style>
-  :root{color-scheme:dark;--bg:#07090f;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f4f6fb;--muted:#a7b0c2;--accent:#7dd3fc;--accent2:#a78bfa}
-  *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 15% -10%,rgba(125,211,252,.22),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(167,139,250,.20),transparent 60%),var(--bg);color:var(--text)}
-  main{max-width:920px;margin:0 auto;padding:72px 22px 56px}
-  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
-  h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:14px 0 10px}
-  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{font-size:clamp(18px,3vw,24px);color:var(--muted);margin:0 0 36px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(14px)}
-  .card h2{margin:0 0 8px;font-size:20px}.card p{margin:0 0 16px;color:var(--muted);line-height:1.55}
-  a.btn{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;margin-right:8px}
-  a.btn:hover{border-color:var(--accent)}
-  .stack{margin:34px 0 0;color:var(--muted);line-height:1.7}
-  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-  code{color:var(--accent)}
+:root{color-scheme:dark;--bg:#05070d;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--text:#f5f7fc;--muted:#a9b3c7;--a:#7dd3fc;--b:#a78bfa;--c:#f0abfc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 12% -10%,rgba(125,211,252,.26),transparent 60%),radial-gradient(850px 520px at 92% 0%,rgba(167,139,250,.24),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(240,171,252,.13),transparent 60%)}
+.grid-bg{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,#000 30%,transparent 75%)}
+main{position:relative;max-width:980px;margin:0 auto;padding:64px 22px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:72px}
+.logo{font-weight:800;letter-spacing:-.02em}.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.04)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--a);font-weight:700}
+h1{font-size:clamp(46px,9vw,88px);line-height:.98;letter-spacing:-.035em;margin:16px 0 14px}
+h1 span{background:linear-gradient(92deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:clamp(19px,3vw,26px);color:var(--muted);margin:0 0 14px}
+.sub{max-width:640px;color:var(--muted);line-height:1.65;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:58px}
+a.btn{display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:650;background:rgba(255,255,255,.045);transition:transform .18s,border-color .18s,background .18s}
+a.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+a.btn.primary{background:linear-gradient(92deg,#0284c7,#7c3aed);border-color:transparent;box-shadow:0 12px 34px rgba(124,58,237,.35)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(14px)}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:rgba(125,211,252,.55)}
+.card .icon{font-size:26px;margin-bottom:14px}
+.card h2{margin:0 0 9px;font-size:21px;letter-spacing:-.01em}
+.card p{margin:0 0 18px;color:var(--muted);line-height:1.62}
+.card a.btn{padding:9px 15px;font-size:14px;margin-right:8px}
+.stack{margin:36px 0 0;color:var(--muted);line-height:2}
+.chip{display:inline-block;padding:5px 12px;margin:0 6px 8px 0;border:1px solid var(--line);border-radius:999px;font-size:13.5px;background:rgba(255,255,255,.04);color:var(--text)}
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+code{color:var(--a)}
+.fade{animation:fade .8s ease both}.fade2{animation:fade .8s .12s ease both}.fade3{animation:fade .8s .24s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="glow"></div><div class="grid-bg"></div>
 <main>
-  <div class="eyebrow">Developer portfolio</div>
-  <h1>itsthe<span>advanced</span></h1>
-  <p class="tag">advanced, in every function.</p>
+  <nav class="fade">
+    <div class="logo">itsthe<span>advanced</span></div>
+    <div class="pill"><span class="dot"></span> usually online, always shipping</div>
+  </nav>
 
-  <section class="grid">
+  <header class="fade2">
+    <div class="eyebrow">Developer portfolio</div>
+    <h1>advanced,<br>in every <span>function.</span></h1>
+    <p class="tag">Building WhatsApp bots &amp; the advanced Baileys fork.</p>
+    <p class="sub">Open-source tooling for the WhatsApp protocol, Node.js automation and media pipelines — maintained in the open, released clean, and shipped fast.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/itstheadvanced/baileys">Baileys on GitHub</a>
+      <a class="btn" href="https://www.npmjs.com/package/@itstheadvanced/baileys">npm package</a>
+      <a class="btn" href="https://github.com/itstheadvanced">GitHub profile</a>
+    </div>
+  </header>
+
+  <section class="stats fade3">
+    <div class="stat"><b>8.1.1</b><span>current Baileys release</span></div>
+    <div class="stat"><b>npm</b><span>published with provenance</span></div>
+    <div class="stat"><b>Node.js</b><span>ESM, Linux, systemd</span></div>
+    <div class="stat"><b>24/7</b><span>bots running in production</span></div>
+  </section>
+
+  <section class="grid fade3">
     <article class="card">
+      <div class="icon">⚡</div>
       <h2>@itstheadvanced/baileys</h2>
-      <p>Open-source WhatsApp Web library for Node.js, maintained and published on npm with a focus on reliability, native protocol features and clean releases.</p>
+      <p>Open-source WhatsApp Web library for Node.js, maintained and published on npm with a focus on reliability, native protocol features and clean, predictable releases.</p>
       <a class="btn" href="https://github.com/itstheadvanced/baileys">GitHub</a>
       <a class="btn" href="https://www.npmjs.com/package/@itstheadvanced/baileys">npm</a>
     </article>
     <article class="card">
+      <div class="icon">🤖</div>
       <h2>Automation &amp; bots</h2>
-      <p>Node.js services and chat automation: media pipelines, interactive menus, games, moderation tools and small web apps served alongside the bot.</p>
+      <p>Chat automation end to end: interactive menus, games, moderation, media rendering with Sharp &amp; Canvas, and small web apps served alongside the bot.</p>
       <a class="btn" href="https://github.com/itstheadvanced">GitHub profile</a>
     </article>
     <article class="card">
+      <div class="icon">✉️</div>
       <h2>Contact</h2>
       <p>Project support and security reports for the Baileys package are handled through the project domain once active: <code>support@</code> and <code>security@</code>.</p>
       <a class="btn" href="https://github.com/itstheadvanced/baileys/issues">Issues</a>
     </article>
   </section>
 
-  <p class="stack"><strong>Stack:</strong> Node.js (ESM) · Baileys / WhatsApp protocol · Sharp &amp; Canvas media rendering · Linux / systemd · Cloudflare</p>
+  <p class="stack">
+    <span class="chip">Node.js ESM</span><span class="chip">Baileys / WhatsApp protocol</span><span class="chip">Sharp &amp; Canvas</span><span class="chip">Linux / systemd</span><span class="chip">Cloudflare</span><span class="chip">ffmpeg</span>
+  </p>
 
-  <footer>© itstheadvanced — built and maintained in the open.</footer>
+  <footer>
+    <span>© itstheadvanced — built and maintained in the open.</span>
+    <span>advanced, in every function.</span>
+  </footer>
 </main>
 </body>
 </html>
