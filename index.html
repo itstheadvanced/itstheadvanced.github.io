@@ -7,15 +7,15 @@
 <meta name="description" content="Developer portfolio of itstheadvanced: open-source WhatsApp tooling, Node.js and automation.">
 <link rel="icon" href="https://github.com/itstheadvanced.png">
 <style>
-:root{color-scheme:dark;--bg:#05070d;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--text:#f5f7fc;--muted:#a9b3c7;--a:#7dd3fc;--b:#a78bfa;--c:#f0abfc;--npm:#cb3837;--node:#5fa04e}
+:root{color-scheme:dark;--bg:#060b14;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--text:#f5f7fc;--muted:#a9b3c7;--a:#38bdf8;--b:#818cf8;--c:#e2c07f;--npm:#cb3837;--node:#5fa04e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
-.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 12% -10%,rgba(125,211,252,.28),transparent 60%),radial-gradient(850px 520px at 92% 0%,rgba(167,139,250,.26),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(240,171,252,.14),transparent 60%)}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 12% -10%,rgba(56,189,248,.22),transparent 60%),radial-gradient(850px 520px at 92% 0%,rgba(129,140,248,.20),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(226,192,127,.10),transparent 60%)}
 .grid-bg{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,#000 30%,transparent 75%)}
 main{position:relative;max-width:1020px;margin:0 auto;padding:56px 22px 60px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em;font-size:18px}
-.logo img{width:42px;height:42px;border-radius:50%;border:2px solid rgba(125,211,252,.6);box-shadow:0 0 0 4px rgba(125,211,252,.12),0 10px 28px rgba(0,0,0,.45)}
+.logo img{width:42px;height:42px;border-radius:50%;border:2px solid rgba(56,189,248,.55);box-shadow:0 0 0 4px rgba(56,189,248,.10),0 10px 28px rgba(0,0,0,.45)}
 .logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.04)}
 .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 2s infinite}
@@ -30,13 +30,13 @@ h1 span{background:linear-gradient(92deg,var(--a),var(--b),var(--c));-webkit-bac
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 a.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:650;background:rgba(255,255,255,.045);transition:transform .18s,border-color .18s}
 a.btn:hover{transform:translateY(-2px);border-color:var(--a)}
-a.btn.primary{background:linear-gradient(92deg,#0284c7,#7c3aed);border-color:transparent;box-shadow:0 12px 34px rgba(124,58,237,.35)}
+a.btn.primary{background:linear-gradient(92deg,#0369a1,#4338ca);border-color:transparent;box-shadow:0 12px 34px rgba(67,56,202,.38)}
 a.btn svg{width:19px;height:19px;flex:none}
 .terminal{background:rgba(10,14,24,.82);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);backdrop-filter:blur(14px)}
 .term-head{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
 .tdot{width:11px;height:11px;border-radius:50%}
 .term-body{padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
-.term-body .p{color:#4ade80}.term-body .c{color:var(--a)}.term-body .m{color:var(--muted)}.term-body .r{color:#f0abfc}
+.term-body .p{color:#4ade80}.term-body .c{color:var(--a)}.term-body .m{color:var(--muted)}.term-body .r{color:#e2c07f}
 .badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .badges img{height:24px;border-radius:6px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
@@ -44,7 +44,7 @@ a.btn svg{width:19px;height:19px;flex:none}
 .stat b{display:flex;align-items:center;gap:9px;font-size:27px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:14px}
 .stat svg{width:26px;height:26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:rgba(125,211,252,.55)}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.5)}
 .card .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .card .icon svg{width:30px;height:30px}
 .card h2{margin:0 0 9px;font-size:21px;letter-spacing:-.01em}
@@ -114,7 +114,7 @@ code{color:var(--a)}
   <div class="badges fade3">
     <img src="https://img.shields.io/npm/v/@itstheadvanced/baileys?logo=npm&label=npm&color=cb3837" alt="npm version">
     <img src="https://img.shields.io/npm/dm/@itstheadvanced/baileys?logo=npm&label=downloads&color=cb3837" alt="npm downloads">
-    <img src="https://img.shields.io/github/stars/itstheadvanced/baileys?logo=github&label=stars&color=7c3aed" alt="GitHub stars">
+    <img src="https://img.shields.io/github/stars/itstheadvanced/baileys?logo=github&label=stars&color=4338ca" alt="GitHub stars">
     <img src="https://img.shields.io/badge/node-%3E%3D20-5fa04e?logo=nodedotjs&logoColor=white" alt="Node.js">
   </div>
 
@@ -140,7 +140,7 @@ code{color:var(--a)}
       <a class="btn" href="https://github.com/itstheadvanced"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub profile</a>
     </article>
     <article class="card">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div>
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div>
       <h2>Contact</h2>
       <p>Project support and security reports for the Baileys package are handled through the project domain once active: <code>support@</code> and <code>security@</code>.</p>
       <a class="btn" href="https://wa.me/393793538900" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> +39 379 353 8900</a>
